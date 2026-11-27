@@ -26,7 +26,7 @@ public class Ticket {
     }
 
     public void setCodigo(int codigo) {
-        this.codigo = codigo; //Reflexividade
+        this.codigo = codigo;
     }
 
     public Veiculo getVeiculo() {
@@ -34,7 +34,7 @@ public class Ticket {
     }
 
     public void setVeiculo(Veiculo veiculo) {
-        this.veiculo = veiculo; //Reflexividade
+        this.veiculo = veiculo;
     }
 
     public Vaga getVaga() {
@@ -42,7 +42,7 @@ public class Ticket {
     }
 
     public void setVaga(Vaga vaga) {
-        this.vaga = vaga; //Reflexividade
+        this.vaga = vaga;
     }
 
     public LocalDateTime getEntrada() {
@@ -50,7 +50,7 @@ public class Ticket {
     }
 
     public void setEntrada(LocalDateTime entrada) {
-        this.entrada = entrada; //Reflexividade
+        this.entrada = entrada;
     }
 
     public LocalDateTime getSaida() {
@@ -58,7 +58,7 @@ public class Ticket {
     }
 
     public void setSaida(LocalDateTime saida) {
-        this.saida = saida; //Reflexividade
+        this.saida = saida;
     }
 
     public double getValor() {
@@ -66,18 +66,20 @@ public class Ticket {
     }
 
     public void setValor(double valor) {
-        this.valor = valor; //Reflexividade
+        this.valor = valor;
     }
 
-    //Sobrescrita
     @Override
+
+    //Sobrescrita
     public String toString() {
         DateTimeFormatter f = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
         String textoSaida = "em aberto";
         if (getSaida() != null) {
             textoSaida = getSaida().format(f) + " | Valor: R$ " + String.format("%.2f", getValor());
         }
-        return "Ticket " + getCodigo() + " | Placa: " + getVeiculo().getPlaca() + " | Vaga: "
-                + getVaga().getNumero() + " | Entrada: " + getEntrada().format(f) + " | Saida: " + textoSaida;
+        return "Ticket " + getCodigo() + " | Placa: " + getVeiculo().getPlaca() //Reflexividade
+                + " | Vaga: " + getVaga().getNumero() //Reflexividade
+                + " | Entrada: " + getEntrada().format(f) + " | Saida: " + textoSaida;
     }
 }

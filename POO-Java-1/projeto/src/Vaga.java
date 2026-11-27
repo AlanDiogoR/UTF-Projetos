@@ -20,7 +20,7 @@ public class Vaga {
     }
 
     public void setNumero(int numero) {
-        this.numero = numero; //Reflexividade
+        this.numero = numero;
     }
 
     public String getTipoVaga() {
@@ -28,7 +28,7 @@ public class Vaga {
     }
 
     public void setTipoVaga(String tipoVaga) {
-        this.tipoVaga = tipoVaga; //Reflexividade
+        this.tipoVaga = tipoVaga;
     }
 
     public boolean isOcupada() {
@@ -36,11 +36,12 @@ public class Vaga {
     }
 
     public void setOcupada(boolean ocupada) {
-        this.ocupada = ocupada; //Reflexividade
+        this.ocupada = ocupada;
     }
 
-    //Sobrescrita
     @Override
+
+    //Sobrescrita
     public String toString() {
         return "Vaga " + getNumero() + " | Tipo: " + getTipoVaga() + " | " + (isOcupada() ? "OCUPADA" : "LIVRE");
     }

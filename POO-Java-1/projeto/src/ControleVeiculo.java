@@ -18,11 +18,11 @@ public class ControleVeiculo {
     }
 
     public void setLeitura(Leitura leitura) {
-        this.leitura = leitura; //Reflexividade
+        this.leitura = leitura;
     }
 
     public void setControleCliente(ControleCliente controleCliente) {
-        this.controleCliente = controleCliente; //Reflexividade
+        this.controleCliente = controleCliente;
     }
 
     public void cadastrarVeiculo() {
@@ -98,6 +98,7 @@ public class ControleVeiculo {
         try {
             Veiculo v = buscarPorPlaca(placa);
             System.out.println(v);
+            System.out.println("Contato do proprietario: " + v.getProprietario().getTelefone()); //Reflexividade
         } catch (PlacaInvalidaException e) {
             System.out.println("Erro: " + e.getMessage());
         }

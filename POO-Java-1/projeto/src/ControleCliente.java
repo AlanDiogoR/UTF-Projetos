@@ -17,7 +17,7 @@ public class ControleCliente {
     }
 
     public void setLeitura(Leitura leitura) {
-        this.leitura = leitura; //Reflexividade
+        this.leitura = leitura;
     }
 
     public Cliente cadastrarCliente() {

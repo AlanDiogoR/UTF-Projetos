@@ -20,7 +20,7 @@ public class Caminhonete extends Veiculo implements Tarifavel {
     }
 
     public void setCapacidadeCargaKg(double capacidadeCargaKg) {
-        this.capacidadeCargaKg = capacidadeCargaKg; //Reflexividade
+        this.capacidadeCargaKg = capacidadeCargaKg;
     }
 
     public boolean isCabineDupla() {
@@ -28,17 +28,19 @@ public class Caminhonete extends Veiculo implements Tarifavel {
     }
 
     public void setCabineDupla(boolean cabineDupla) {
-        this.cabineDupla = cabineDupla; //Reflexividade
+        this.cabineDupla = cabineDupla;
     }
 
-    //Sobrescrita
     @Override
+
+    //Sobrescrita
     public String getTipoVaga() {
         return "CAMINHONETE";
     }
 
-    //Sobrescrita
     @Override
+
+    //Sobrescrita
     public double calcularTarifa(int minutos) {
         if (minutos <= TOLERANCIA_MINUTOS) {
             return 0;
@@ -51,8 +53,9 @@ public class Caminhonete extends Veiculo implements Tarifavel {
         return horas * valorHora;
     }
 
-    //Sobrecarga
     @Override
+
+    //Sobrecarga
     public double calcularTarifa(int minutos, boolean diaria) {
         if (!diaria) {
             return calcularTarifa(minutos);
@@ -68,8 +71,9 @@ public class Caminhonete extends Veiculo implements Tarifavel {
         return dias * valorDiaria;
     }
 
-    //Sobrescrita
     @Override
+
+    //Sobrescrita
     public String toString() {
         return "[Caminhonete] " + super.toString() + " | Carga: " + getCapacidadeCargaKg()
                 + " kg | Cabine dupla: " + (isCabineDupla() ? "sim" : "nao");

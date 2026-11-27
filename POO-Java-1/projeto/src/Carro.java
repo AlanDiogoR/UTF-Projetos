@@ -19,7 +19,7 @@ public class Carro extends Veiculo implements Tarifavel {
     }
 
     public void setNumPortas(int numPortas) {
-        this.numPortas = numPortas; //Reflexividade
+        this.numPortas = numPortas;
     }
 
     public String getTipoCarroceria() {
@@ -27,17 +27,19 @@ public class Carro extends Veiculo implements Tarifavel {
     }
 
     public void setTipoCarroceria(String tipoCarroceria) {
-        this.tipoCarroceria = tipoCarroceria; //Reflexividade
+        this.tipoCarroceria = tipoCarroceria;
     }
 
-    //Sobrescrita
     @Override
+
+    //Sobrescrita
     public String getTipoVaga() {
         return "CARRO";
     }
 
-    //Sobrescrita
     @Override
+
+    //Sobrescrita
     public double calcularTarifa(int minutos) {
         if (minutos <= TOLERANCIA_MINUTOS) {
             return 0;
@@ -50,8 +52,9 @@ public class Carro extends Veiculo implements Tarifavel {
         return horas * valorHora;
     }
 
-    //Sobrecarga
     @Override
+
+    //Sobrecarga
     public double calcularTarifa(int minutos, boolean diaria) {
         if (!diaria) {
             return calcularTarifa(minutos);
@@ -63,8 +66,9 @@ public class Carro extends Veiculo implements Tarifavel {
         return dias * 40.0;
     }
 
-    //Sobrescrita
     @Override
+
+    //Sobrescrita
     public String toString() {
         return "[Carro] " + super.toString() + " | Portas: " + getNumPortas()
                 + " | Carroceria: " + getTipoCarroceria();

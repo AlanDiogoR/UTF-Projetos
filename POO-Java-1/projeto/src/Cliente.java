@@ -19,7 +19,7 @@ public class Cliente {
     }
 
     public void setNome(String nome) {
-        this.nome = nome; //Reflexividade
+        this.nome = nome;
     }
 
     public String getTelefone() {
@@ -27,11 +27,12 @@ public class Cliente {
     }
 
     public void setTelefone(String telefone) {
-        this.telefone = telefone; //Reflexividade
+        this.telefone = telefone;
     }
 
-    //Sobrescrita
     @Override
+
+    //Sobrescrita
     public String toString() {
         return "Cliente: " + getNome() + " | Telefone: " + getTelefone();
     }

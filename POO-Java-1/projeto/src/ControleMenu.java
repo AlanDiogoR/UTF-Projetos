@@ -14,7 +14,7 @@ public class ControleMenu {
     }
 
     public void setLeitura(Leitura leitura) {
-        this.leitura = leitura; //Reflexividade
+        this.leitura = leitura;
     }
 
     public int exibirMenu() {

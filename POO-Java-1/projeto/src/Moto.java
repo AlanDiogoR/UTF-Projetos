@@ -19,7 +19,7 @@ public class Moto extends Veiculo implements Tarifavel {
     }
 
     public void setCilindradas(int cilindradas) {
-        this.cilindradas = cilindradas; //Reflexividade
+        this.cilindradas = cilindradas;
     }
 
     public boolean isTemBau() {
@@ -27,17 +27,19 @@ public class Moto extends Veiculo implements Tarifavel {
     }
 
     public void setTemBau(boolean temBau) {
-        this.temBau = temBau; //Reflexividade
+        this.temBau = temBau;
     }
 
-    //Sobrescrita
     @Override
+
+    //Sobrescrita
     public String getTipoVaga() {
         return "MOTO";
     }
 
-    //Sobrescrita
     @Override
+
+    //Sobrescrita
     public double calcularTarifa(int minutos) {
         if (minutos <= TOLERANCIA_MINUTOS) {
             return 0;
@@ -50,8 +52,9 @@ public class Moto extends Veiculo implements Tarifavel {
         return horas * valorHora;
     }
 
-    //Sobrecarga
     @Override
+
+    //Sobrecarga
     public double calcularTarifa(int minutos, boolean diaria) {
         if (!diaria) {
             return calcularTarifa(minutos);
@@ -63,8 +66,9 @@ public class Moto extends Veiculo implements Tarifavel {
         return dias * 18.0;
     }
 
-    //Sobrescrita
     @Override
+
+    //Sobrescrita
     public String toString() {
         return "[Moto] " + super.toString() + " | Cilindradas: " + getCilindradas()
                 + " | Bau: " + (isTemBau() ? "sim" : "nao");

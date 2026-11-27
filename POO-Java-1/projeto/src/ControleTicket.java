@@ -25,15 +25,15 @@ public class ControleTicket {
     }
 
     public void setLeitura(Leitura leitura) {
-        this.leitura = leitura; //Reflexividade
+        this.leitura = leitura;
     }
 
     public void setControleVeiculo(ControleVeiculo controleVeiculo) {
-        this.controleVeiculo = controleVeiculo; //Reflexividade
+        this.controleVeiculo = controleVeiculo;
     }
 
     public void setControleVaga(ControleVaga controleVaga) {
-        this.controleVaga = controleVaga; //Reflexividade
+        this.controleVaga = controleVaga;
     }
 
     // le data e hora no formato dd/mm/aaaa hh:mm, repetindo se digitar errado
@@ -67,17 +67,17 @@ public class ControleTicket {
             System.out.println("Erro: " + e.getMessage());
             return;
         }
-        LocalDateTime entrada = lerDataHora("Data/hora de entrada (dd/mm/aaaa hh:mm): ");
-        vaga.setOcupada(true);
-        veiculo.setHoraEntrada(entrada);
         Ticket ticket = new Ticket();
         ticket.setCodigo(proximoCodigo);
         proximoCodigo++;
         ticket.setVeiculo(veiculo);
         ticket.setVaga(vaga);
-        ticket.setEntrada(entrada);
+        ticket.getVeiculo().setHoraEntrada(lerDataHora("Data/hora de entrada (dd/mm/aaaa hh:mm): ")); //Reflexividade
+        ticket.setEntrada(ticket.getVeiculo().getHoraEntrada()); //Reflexividade
+        ticket.getVaga().setOcupada(true); //Reflexividade
         tickets.add(ticket);
         System.out.println("Entrada registrada: " + ticket);
+        System.out.println("Vaga " + ticket.getVaga().getNumero() + " (" + ticket.getVaga().getTipoVaga() + ") ocupada"); //Reflexividade
     }
 
     public void registrarSaida() {
@@ -113,8 +113,9 @@ public class ControleTicket {
 
         ticket.setSaida(saida);
         ticket.setValor(valor);
-        ticket.getVaga().setOcupada(false);
-        veiculo.setHoraEntrada(null);
+        ticket.getVaga().setOcupada(false); //Reflexividade
+        ticket.getVeiculo().setHoraEntrada(null); //Reflexividade
+        System.out.println("Veiculo: " + ticket.getVeiculo().getModelo() + " | Dono: " + ticket.getVeiculo().getProprietario().getNome()); //Reflexividade
         System.out.println("Permanencia: " + minutos + " min (tolerancia de "
                 + Tarifavel.TOLERANCIA_MINUTOS + " min)");
         System.out.println("Saida registrada: " + ticket);

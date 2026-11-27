@@ -17,12 +17,18 @@ public class ControleVaga {
     }
 
     public void setLeitura(Leitura leitura) {
-        this.leitura = leitura; //Reflexividade
+        this.leitura = leitura;
     }
 
     public void cadastrarVaga() {
         Vaga vaga = new Vaga();
         vaga.setNumero(leitura.entInteiro("Numero da vaga (int): "));
+        for (Vaga v : vagas) {
+            if (v.getNumero() == vaga.getNumero()) {
+                System.out.println("Ja existe uma vaga com esse numero.");
+                return;
+            }
+        }
         String tipo = leitura.entDados("Tipo da vaga (String: CARRO/MOTO/CAMINHONETE): ").toUpperCase();
         if (!tipo.equals("CARRO") && !tipo.equals("MOTO") && !tipo.equals("CAMINHONETE")) {
             System.out.println("Tipo de vaga invalido.");

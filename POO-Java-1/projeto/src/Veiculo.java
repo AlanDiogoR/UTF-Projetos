@@ -25,7 +25,7 @@ public abstract class Veiculo {
     }
 
     public void setPlaca(String placa) {
-        this.placa = placa; //Reflexividade
+        this.placa = placa;
     }
 
     public String getModelo() {
@@ -33,7 +33,7 @@ public abstract class Veiculo {
     }
 
     public void setModelo(String modelo) {
-        this.modelo = modelo; //Reflexividade
+        this.modelo = modelo;
     }
 
     public String getCor() {
@@ -41,7 +41,7 @@ public abstract class Veiculo {
     }
 
     public void setCor(String cor) {
-        this.cor = cor; //Reflexividade
+        this.cor = cor;
     }
 
     public LocalDateTime getHoraEntrada() {
@@ -49,7 +49,7 @@ public abstract class Veiculo {
     }
 
     public void setHoraEntrada(LocalDateTime horaEntrada) {
-        this.horaEntrada = horaEntrada; //Reflexividade
+        this.horaEntrada = horaEntrada;
     }
 
     public Cliente getProprietario() {
@@ -57,20 +57,21 @@ public abstract class Veiculo {
     }
 
     public void setProprietario(Cliente proprietario) {
-        this.proprietario = proprietario; //Reflexividade
+        this.proprietario = proprietario;
     }
 
     // cada filha diz qual tipo de vaga ela precisa
     public abstract String getTipoVaga();
 
-    //Sobrescrita
     @Override
+
+    //Sobrescrita
     public String toString() {
         String entrada = "fora do patio";
         if (getHoraEntrada() != null) {
             entrada = getHoraEntrada().format(DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm"));
         }
         return "Placa: " + getPlaca() + " | Modelo: " + getModelo() + " | Cor: " + getCor()
-                + " | Dono: " + getProprietario().getNome() + " | Entrada: " + entrada;
+                + " | Dono: " + getProprietario().getNome() + " | Entrada: " + entrada; //Reflexividade
     }
 }
