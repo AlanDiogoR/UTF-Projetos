@@ -1,9 +1,5 @@
-/*
- * Aluno: Alan Diogo Ribeiro de Carvalho
- * RA: 2809311
- * Disciplina: Programacao Orientada a Objetos (ES43B) - UTFPR
- * Projeto: Estacionamento - Entrega Parcial
- */
+// Alan Diogo Ribeiro de Carvalho
+// RA: 2809311
 
 // Entidade que representa uma vaga do patio
 public class Vaga {
@@ -13,6 +9,17 @@ public class Vaga {
     private boolean ocupada;
 
     public Vaga() {
+        this.numero = 0;
+        this.tipoVaga = "";
+        this.ocupada = false;
+    }
+
+    //Sobrecarga
+    public Vaga(int numero, String tipoVaga) {
+        this();
+        this.numero = numero;
+        this.tipoVaga = tipoVaga;
+        this.ocupada = false;
     }
 
     public int getNumero() {

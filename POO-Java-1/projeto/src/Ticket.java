@@ -1,9 +1,5 @@
-/*
- * Aluno: Alan Diogo Ribeiro de Carvalho
- * RA: 2809311
- * Disciplina: Programacao Orientada a Objetos (ES43B) - UTFPR
- * Projeto: Estacionamento - Entrega Parcial
- */
+// Alan Diogo Ribeiro de Carvalho
+// RA: 2809311
 
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
@@ -19,6 +15,23 @@ public class Ticket {
     private double valor;
 
     public Ticket() {
+        this.codigo = 0;
+        this.veiculo = null;
+        this.vaga = new Vaga();
+        this.entrada = null;
+        this.saida = null;
+        this.valor = 0.0;
+    }
+
+    //Sobrecarga
+    public Ticket(int codigo, Veiculo veiculo, Vaga vaga, LocalDateTime entrada) {
+        this();
+        this.codigo = codigo;
+        this.veiculo = veiculo;
+        this.vaga = vaga;
+        this.entrada = entrada;
+        this.saida = null;
+        this.valor = 0.0;
     }
 
     public int getCodigo() {
@@ -73,13 +86,18 @@ public class Ticket {
 
     //Sobrescrita
     public String toString() {
+        if (getVeiculo() == null || getVaga() == null || getEntrada() == null) {
+            return "Ticket " + getCodigo();
+        }
         DateTimeFormatter f = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
         String textoSaida = "em aberto";
         if (getSaida() != null) {
             textoSaida = getSaida().format(f) + " | Valor: R$ " + String.format("%.2f", getValor());
         }
-        return "Ticket " + getCodigo() + " | Placa: " + getVeiculo().getPlaca() //Reflexividade
-                + " | Vaga: " + getVaga().getNumero() //Reflexividade
+        String placa = getVeiculo().getPlaca(); //Reflexividade
+        int numeroVaga = getVaga().getNumero(); //Reflexividade
+        return "Ticket " + getCodigo() + " | Placa: " + placa
+                + " | Vaga: " + numeroVaga
                 + " | Entrada: " + getEntrada().format(f) + " | Saida: " + textoSaida;
     }
 }

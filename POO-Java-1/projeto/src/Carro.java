@@ -1,9 +1,5 @@
-/*
- * Aluno: Alan Diogo Ribeiro de Carvalho
- * RA: 2809311
- * Disciplina: Programacao Orientada a Objetos (ES43B) - UTFPR
- * Projeto: Estacionamento - Entrega Parcial
- */
+// Alan Diogo Ribeiro de Carvalho
+// RA: 2809311
 
 // Carro: R$ 6,00 por hora (ou fracao), diaria R$ 40,00. SUV paga R$ 1,00 a mais por hora
 public class Carro extends Veiculo implements Tarifavel {
@@ -12,6 +8,16 @@ public class Carro extends Veiculo implements Tarifavel {
     private String tipoCarroceria;
 
     public Carro() {
+        super();
+        this.numPortas = 0;
+        this.tipoCarroceria = "";
+    }
+
+    //Sobrecarga
+    public Carro(String placa, String modelo, String cor, Cliente proprietario, int numPortas, String tipoCarroceria) {
+        super(placa, modelo, cor, proprietario);
+        this.numPortas = numPortas;
+        this.tipoCarroceria = tipoCarroceria;
     }
 
     public int getNumPortas() {
@@ -46,7 +52,7 @@ public class Carro extends Veiculo implements Tarifavel {
         }
         int horas = (minutos + 59) / 60;
         double valorHora = 6.0;
-        if (getTipoCarroceria().equalsIgnoreCase("SUV")) {
+        if (getTipoCarroceria() != null && getTipoCarroceria().equalsIgnoreCase("SUV")) {
             valorHora = 7.0;
         }
         return horas * valorHora;

@@ -1,9 +1,5 @@
-/*
- * Aluno: Alan Diogo Ribeiro de Carvalho
- * RA: 2809311
- * Disciplina: Programacao Orientada a Objetos (ES43B) - UTFPR
- * Projeto: Estacionamento - Entrega Parcial
- */
+// Alan Diogo Ribeiro de Carvalho
+// RA: 2809311
 
 // Interface implementada pelos veiculos que pagam tarifa no estacionamento
 public interface Tarifavel {

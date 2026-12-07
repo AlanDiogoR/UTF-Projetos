@@ -1,3 +1,9 @@
-Projeto NetBeans (Java with Ant), default package, classe principal: Principal.
-NetBeans: File > Open Project > pasta Estacionamento (o NetBeans regenera nbproject/build-impl.xml).
-Linha de comando: javac -d out src/*.java && java -cp out Principal
+Projeto NetBeans (Java with Ant), pacote default, classe principal: FormPrincipal.
+
+Abra esta pasta no Apache NetBeans 25 (File > Open Project) e execute FormPrincipal.
+A primeira linha de FormPrincipal registra Apache NetBeans 25.
+A entrega final nao inclui diagrama de classes.
+
+Linha de comando, com o JDK 17:
+javac -encoding UTF-8 -d out src/*.java
+java -cp out FormPrincipal

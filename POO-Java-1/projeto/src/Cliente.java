@@ -1,9 +1,5 @@
-/*
- * Aluno: Alan Diogo Ribeiro de Carvalho
- * RA: 2809311
- * Disciplina: Programacao Orientada a Objetos (ES43B) - UTFPR
- * Projeto: Estacionamento - Entrega Parcial
- */
+// Alan Diogo Ribeiro de Carvalho
+// RA: 2809311
 
 // Entidade que representa o dono do veiculo
 public class Cliente {
@@ -12,6 +8,15 @@ public class Cliente {
     private String telefone;
 
     public Cliente() {
+        this.nome = "";
+        this.telefone = "";
+    }
+
+    //Sobrecarga
+    public Cliente(String nome, String telefone) {
+        this();
+        this.nome = nome;
+        this.telefone = telefone;
     }
 
     public String getNome() {

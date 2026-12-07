@@ -1,9 +1,5 @@
-/*
- * Aluno: Alan Diogo Ribeiro de Carvalho
- * RA: 2809311
- * Disciplina: Programacao Orientada a Objetos (ES43B) - UTFPR
- * Projeto: Estacionamento - Entrega Parcial
- */
+// Alan Diogo Ribeiro de Carvalho
+// RA: 2809311
 
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
@@ -18,6 +14,23 @@ public abstract class Veiculo {
     private Cliente proprietario;
 
     public Veiculo() {
+        this.placa = "";
+        this.modelo = "";
+        this.cor = "";
+        this.horaEntrada = null;
+        this.proprietario = new Cliente();
+    }
+
+    //Sobrecarga
+    public Veiculo(String placa, String modelo, String cor, Cliente proprietario) {
+        this();
+        this.placa = placa;
+        this.modelo = modelo;
+        this.cor = cor;
+        this.horaEntrada = null;
+        if (proprietario != null) {
+            this.proprietario = proprietario;
+        }
     }
 
     public String getPlaca() {
@@ -71,7 +84,8 @@ public abstract class Veiculo {
         if (getHoraEntrada() != null) {
             entrada = getHoraEntrada().format(DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm"));
         }
+        String dono = getProprietario().getNome(); //Reflexividade
         return "Placa: " + getPlaca() + " | Modelo: " + getModelo() + " | Cor: " + getCor()
-                + " | Dono: " + getProprietario().getNome() + " | Entrada: " + entrada; //Reflexividade
+                + " | Dono: " + dono + " | Entrada: " + entrada;
     }
 }

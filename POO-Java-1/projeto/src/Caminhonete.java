@@ -1,9 +1,5 @@
-/*
- * Aluno: Alan Diogo Ribeiro de Carvalho
- * RA: 2809311
- * Disciplina: Programacao Orientada a Objetos (ES43B) - UTFPR
- * Projeto: Estacionamento - Entrega Parcial
- */
+// Alan Diogo Ribeiro de Carvalho
+// RA: 2809311
 
 // Caminhonete: R$ 8,00 por hora (ou fracao), diaria R$ 55,00.
 // Carga acima de 1000 kg paga R$ 2,00 a mais por hora; cabine dupla paga R$ 10,00 a mais na diaria
@@ -13,6 +9,17 @@ public class Caminhonete extends Veiculo implements Tarifavel {
     private boolean cabineDupla;
 
     public Caminhonete() {
+        super();
+        this.capacidadeCargaKg = 0.0;
+        this.cabineDupla = false;
+    }
+
+    //Sobrecarga
+    public Caminhonete(String placa, String modelo, String cor, Cliente proprietario,
+            double capacidadeCargaKg, boolean cabineDupla) {
+        super(placa, modelo, cor, proprietario);
+        this.capacidadeCargaKg = capacidadeCargaKg;
+        this.cabineDupla = cabineDupla;
     }
 
     public double getCapacidadeCargaKg() {

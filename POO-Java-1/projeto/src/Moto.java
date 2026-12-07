@@ -1,9 +1,5 @@
-/*
- * Aluno: Alan Diogo Ribeiro de Carvalho
- * RA: 2809311
- * Disciplina: Programacao Orientada a Objetos (ES43B) - UTFPR
- * Projeto: Estacionamento - Entrega Parcial
- */
+// Alan Diogo Ribeiro de Carvalho
+// RA: 2809311
 
 // Moto: R$ 3,00 por hora (ou fracao), diaria R$ 18,00. Moto com bau paga R$ 0,50 a mais por hora
 public class Moto extends Veiculo implements Tarifavel {
@@ -12,6 +8,16 @@ public class Moto extends Veiculo implements Tarifavel {
     private boolean temBau;
 
     public Moto() {
+        super();
+        this.cilindradas = 0;
+        this.temBau = false;
+    }
+
+    //Sobrecarga
+    public Moto(String placa, String modelo, String cor, Cliente proprietario, int cilindradas, boolean temBau) {
+        super(placa, modelo, cor, proprietario);
+        this.cilindradas = cilindradas;
+        this.temBau = temBau;
     }
 
     public int getCilindradas() {
